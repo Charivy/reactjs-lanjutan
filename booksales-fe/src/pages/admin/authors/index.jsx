@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAuthors } from "../../../_services/authors"; // Pastikan service tersedia
+import { deleteAuthor, getAuthors } from "../../../_services/authors"; // Pastikan service tersedia
 import { Link } from "react-router-dom";
 
 export default function AdminAuthors() {
@@ -17,6 +17,15 @@ export default function AdminAuthors() {
   const toggleDropDown = (id) => {
     setOpenDropdownId(openDropdownId === id ? null : id);
   };
+
+    const handleDelete = async(id) => {
+      const confirmDelete = window.confirm("Are you sure want to delete this author's data?")
+      
+      if(confirmDelete) {
+        await deleteAuthor(id)
+        setAuthors(authors.filter((author) => author.id !== id))
+      }
+    }
 
   return (
     <>
@@ -76,7 +85,7 @@ export default function AdminAuthors() {
                           </li>
                         </ul>
                         <div className="py-1">
-                          <button onClick={""} className="w-full text-left block py-2 px-4 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600">
+                          <button onClick={() => handleDelete(author.id)} className="w-full text-left block py-2 px-4 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-600">
                             Delete
                           </button>
                         </div>
