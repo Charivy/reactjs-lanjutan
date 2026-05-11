@@ -16,7 +16,7 @@ import BookEdit from "./pages/admin/books/edit"
 import ShowBook from "./pages/public/books/show"
 import GenreEdit from "./pages/admin/genres/edit"
 import AuthorEdit from "./pages/admin/authors/edit"
-
+import AdminTransactions from "./pages/admin/transactions"
 
 function App() {
 
@@ -38,26 +38,30 @@ function App() {
           <Route path="register" element={<Register />} />
 
           {/* Admin */}
-          <Route path="admin" element={<AdminLayout />}>
-            <Route index element={<Dashboard />} />
+            <Route path="admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
 
-            <Route path="books">
-              <Route index element={<AdminBooks />} />
-              <Route path="create" element={<BookCreate />} />
-              <Route path="edit/:id" element={<BookEdit />} />
-            </Route>
+              <Route path="books">
+                <Route index element={<AdminBooks />} />
+                <Route path="create" element={<BookCreate />} />
+                <Route path="edit/:id" element={<BookEdit />} />
+              </Route>
 
-            <Route path="genres">
-              <Route index element={<AdminGenres />} />
-              <Route path="create" element={<GenreCreate />} />
-              <Route path="edit/:id" element={<GenreEdit />} />
-            </Route>
+              <Route path="genres">
+                <Route index element={<AdminGenres />} />
+                <Route path="create" element={<GenreCreate />} />
+                <Route path="edit/:id" element={<GenreEdit />} />
+              </Route>
 
-            <Route path="authors">
-              <Route index element={<AdminAuthors />} />
-              <Route path="create" element={<AuthorCreate />} />
-              <Route path="edit/:id" element={<AuthorEdit />} />
-            </Route>
+              <Route path="authors">
+                <Route index element={<AdminAuthors />} />
+                <Route path="create" element={<AuthorCreate />} />
+                <Route path="edit/:id" element={<AuthorEdit />} />
+              </Route>
+
+              <Route path="transactions">
+                <Route index element={<AdminTransactions />}/>
+              </Route>
             
           </Route>
         </Routes>

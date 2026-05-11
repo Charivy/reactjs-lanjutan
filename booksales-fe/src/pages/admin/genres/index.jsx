@@ -30,7 +30,7 @@ export default function AdminGenres() {
   return (
     <>
       <section className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
-        <div className="bg-white dark:bg-gray-800 relative shadow-md sm:rounded-lg overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 relative shadow-md sm:rounded-lg overflow-hidden min-h-screen flex-grow">
           <div className="flex flex-col md:flex-row items-center justify-between p-4">
             <div className="w-full md:w-1/2">
               <h2 className="text-xl font-bold dark:text-white">Genres Management</h2>
